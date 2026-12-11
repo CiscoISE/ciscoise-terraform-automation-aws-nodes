@@ -128,7 +128,7 @@ module "RegisterPSNNodesLambda" {
 }
 
 module "checkSyncStatusLambda" {
-  source             = "../../modules/lambda_modules/checkSyncStatusLambda"
+  source             = "../../modules/lambda_modules/CheckSyncStatusLambda"
   function_name      = "CheckSyncStatusLambda"
   vpc_id             = module.cisco_ise_vpc.vpc_id
   subnet_ids         = [module.cisco_ise_vpc.private_subnet_ids[0]]

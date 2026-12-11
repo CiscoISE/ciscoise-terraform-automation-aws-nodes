@@ -5,6 +5,9 @@
 
 # Terraform lockfile
 **/.terraform.lock.hcl*
+!/aws-nodes/examples/create-ec2-with-existing-vpc/.terraform.lock.hcl
+!/aws-nodes/examples/create-ec2-with-new-vpc/.terraform.lock.hcl
+!/aws-vpc/examples/.terraform.lock.hcl
 
 # .tfstate files
 **/*.tfstate

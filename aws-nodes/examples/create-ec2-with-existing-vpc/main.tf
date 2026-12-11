@@ -118,7 +118,7 @@ module "RegisterPSNNodesLambda" {
 }
 
 module "checkSyncStatusLambda" {
-  source             = "../../modules/lambda_modules/checkSyncStatusLambda"
+  source             = "../../modules/lambda_modules/CheckSyncStatusLambda"
   function_name      = "CheckSyncStatusLambda"
   vpc_id             = var.vpc_id
   subnet_ids         = [var.subnet_id_list[0]]
