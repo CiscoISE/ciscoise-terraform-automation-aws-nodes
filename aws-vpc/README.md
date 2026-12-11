@@ -42,16 +42,19 @@ To configure AWS VPC infrastructure, clone this git repo and run below commands
 
 ```
 git clone https://github.com/CiscoISE/ciscoise-terraform-automation-aws-nodes.git
-cd aws-vpc/examples
+cd ciscoise-terraform-automation-aws-nodes/aws-vpc/examples
 ```
+
+If your existing VPC was last managed with AWS provider v5, follow the [AWS provider v6 upgrade guide](https://registry.terraform.io/providers/hashicorp/aws/6.75.0/docs/guides/version-6-upgrade) before applying this revision.
 
 Please refer Below "Inputs" section and update the terraform.tfvars as per requirement. 
 Once updated, run below commands to deploy the VPC stack
 <a name="terraform_init_command"></a>
  ```
- terraform init --upgrade \
-   -backend-config="bucket=<bucket_name>" \            # Specify the s3 bucket name created in prerequisites - step 2
-   -backend-config="region=<bucket_region>" \          # Specify the s3 bucket region e.g., us-east-1 for N. Virginia
+ # Use the S3 bucket and region from prerequisites step 2.
+ terraform init \
+   -backend-config="bucket=<bucket_name>" \
+   -backend-config="region=<bucket_region>" \
    -reconfigure
  terraform plan
  terraform apply

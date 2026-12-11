@@ -67,6 +67,7 @@ To refer the detailed structure of this terraform module, check here - [Module s
 Clone this git repo by using below this command 
   ```
   git clone https://github.com/CiscoISE/ciscoise-terraform-automation-aws-nodes.git
+  cd ciscoise-terraform-automation-aws-nodes/aws-nodes
   ```
 
 Choose one of the following options to setup ISE infra
@@ -89,9 +90,10 @@ Refer [create-ec2-with-new-vpc README](./examples/create-ec2-with-new-vpc/README
 <a name="terraform_init_command"></a>
 After updating terraform.tfvars run the below commands
  ```
- terraform init --upgrade \
-    -backend-config="bucket=<bucket_name>" \        # Specify the s3 bucket name created in prerequisites - step 3
-    -backend-config="region=<bucket_region>" \      # Specify the s3 bucket region e.g., us-east-1 for N. Virginia
+ # Use the S3 bucket and region from prerequisites step 3.
+ terraform init \
+    -backend-config="bucket=<bucket_name>" \
+    -backend-config="region=<bucket_region>" \
     -reconfigure
  terraform plan
  terraform apply
